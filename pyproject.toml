@@ -1,0 +1,66 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "garden-mcp-server"
+version = "0.1.0"
+description = "MCP server with tools for gardening questions and planning"
+readme = "README.md"
+authors = [{ name = "Garden MCP", email = "devnull@example.com" }]
+requires-python = ">=3.11"
+dependencies = [
+  "fastmcp>=0.4.0",           # Simple MCP server framework
+  "httpx>=0.25.0",            # HTTP client for APIs
+  "duckduckgo-search>=5.3.0", # Web search for garden queries
+  "pydantic>=2.6.0",          # Validation and data models
+  "python-dotenv>=1.0.0",     # Load .env files for local secrets
+  "meteostat>=1.6.8",         # Historical station observations
+  "pandas>=2.0.0",            # DataFrame processing for Meteostat
+  "google-cloud-storage>=2.17.0", # Signed URLs for mobile uploads to GCS
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0.0",
+  "pytest-asyncio>=0.23.0",
+  "respx>=0.21.0",
+  "ruff>=0.5.0",
+]
+
+[project.scripts]
+garden-mcp-server = "garden_mcp_server.server:main"
+garden-mcp-server-http = "garden_mcp_server.server_http:main"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = [
+  "E",   # pycodestyle errors
+  "F",   # pyflakes
+  "I",   # isort
+  "B",   # flake8-bugbear
+  "UP",  # pyupgrade
+  "A",   # flake8-builtins
+  "C4",  # flake8-comprehensions
+  "ISC", # flake8-implicit-str-concat
+  "PIE", # flake8-pie
+  "Q",   # flake8-quotes
+  "PLE", # pylint errors
+  "PLW", # pylint warnings
+]
+ignore = [
+  # Allow longer lines within 100 char limit; do not enforce E501 by default.
+]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
